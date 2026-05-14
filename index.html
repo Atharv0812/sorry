@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie Bala 🌸</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-pink: #ff8fab;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: fixed;
+            color: rgba(255, 182, 193, 0.5);
+            font-size: 25px;
+            z-index: -1;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .sorry-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            border: 3px solid white;
+            box-shadow: 0 30px 60px rgba(255, 143, 171, 0.3);
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .header-text {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .marathi-msg {
+            font-size: 1.3rem;
+            color: #444;
+            line-height: 1.6;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .btn-maaf {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-disabled {
+            background: #eee !important;
+            color: #bbb !important;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: not-allowed;
+            pointer-events: none;
+            margin-top: 25px;
+        }
+
+        /* Success Overlay & Letter */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .letter {
+            background: #fffafa;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 5px solid #ff4d6d;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 400px;
+            font-style: italic;
+            margin-top: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element (Add your link here) -->
+    <audio id="bgMusic" loop>
+        <source src="01.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="sorry-card animate__animated animate__zoomIn">
+        <div style="font-size: 50px;">🥺</div>
+        <div class="header-text">Forgive Me?</div>
+        
+        <p class="marathi-msg">
+            "Im Sorry Bala, Prt kdhich nahi honar as... <br>
+            Please maaf kr na mala."
+        </p>
+        
+        <button class="btn-maaf animate__animated animate__pulse animate__infinite" onclick="celebrate()">
+            Maaf kela? ❤️
+        </button>
+
+        <div>
+            <button class="btn-disabled" disabled>Nahi krnar maaf 😤</button>
+        </div>
+    </div>
+
+    <div id="successOverlay" class="success-overlay animate__animated animate__fadeIn">
+        <div class="animate__animated animate__heartBeat animate__infinite" style="font-size: 60px;">🎶</div>
+        <h2 style="font-family: 'Dancing Script', cursive; color: #ff4d6d; font-size: 3rem;">Tu Hi Yaar Mera!</h2>
+        
+        <div class="letter animate__animated animate__fadeInUp">
+            "Dear Bala, you aren't just my bestie, you're the person who makes everything better. I’m so sorry for hurting you. I promise to be more careful with your heart from now on. Let's never fight again! ❤️"
+        </div>
+
+        <img class="mt-4" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjQzb2QyOXZucGF6YzBub2drdDBqZzAyZDMweTZ0ODdwMzdrMTJkZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LxfdG9kpkLIoOiDVRR/giphy.gif" width="150">
+        
+        <p class="mt-3 fw-bold" style="color: #ff4d6d;">Besties Forever 🌸✨</p>
+    </div>
+
+    <script>
+        function celebrate() {
+            // Play Music
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Music auto-play blocked. Please interact with the page."));
+
+            document.getElementById('successOverlay').style.display = 'flex';
+            
+            // Sparkles
+            for(let i=0; i<50; i++) {
+                const s = document.createElement('div');
+                s.innerHTML = ['✨','💖','🌸','🎶'][Math.floor(Math.random()*4)];
+                s.style.position = 'fixed';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = '100vh';
+                s.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                s.style.transition = 'all 3s ease-out';
+                s.style.zIndex = '3000';
+                document.body.appendChild(s);
+
+                setTimeout(() => {
+                    s.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+                    s.style.opacity = '0';
+                }, 100);
+                setTimeout(() => s.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
